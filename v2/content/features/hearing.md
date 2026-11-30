@@ -18,6 +18,10 @@ An APS guard hears exactly what your game says is audible: every sound is someth
 - **Walls muffle, repeats add up**: one creak is ignored, a creak every half second gives you away.
 :::
 
+::: watch 3
+How a sound reaches a guard: footsteps on three floors, walls that muffle, noises that add up, a thrown can and filters, each measured in the demo.
+:::
+
 ## 1. Make a sound type
 
 Content Browser → right-click → **Miscellaneous → Data Asset** → **SoundTypeDefinition**. One per kind of sound.

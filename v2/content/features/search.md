@@ -18,6 +18,10 @@ Things you leave behind that an AI can find, a search that sends it where you co
 - **APS Search** hands out the best place to look next, and **Is Search Exhausted** says when it has looked everywhere.
 :::
 
+::: watch 5
+Memory and search together: where it guesses you ran, the habits it learns, a room it never searches, and evidence.
+:::
+
 ## Evidence
 
 **APS Evidence** turns any actor into something an AI can discover and draw a conclusion from. Add the component: that is the setup.

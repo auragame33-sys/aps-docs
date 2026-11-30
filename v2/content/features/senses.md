@@ -18,6 +18,10 @@ Eight senses, and each AI picks the ones it has. A guard, a guard dog and a blin
 - Every sense gives its own confidence; [the strongest sets the level and the others add](../how-it-works.md#2-how-senses-combine).
 :::
 
+::: watch 4
+Eight senses on one profile: smell and the wind, vibration, echolocation, touch, damage and pain, each in its own demo room.
+:::
+
 ## The eight senses
 
 | Sense | Perceives | Needs you to | Walls? | Demo |

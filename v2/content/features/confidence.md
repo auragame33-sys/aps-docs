@@ -17,6 +17,14 @@ How sure your AI is that you're there, from 0 to 100%. Never just "seen" or "not
 - At set points your Blueprint gets an event: **Suspected** at 15%, **Detected** at 35%, **Tracked** at 60%.
 :::
 
+::: watch 1
+Same thief, two guards: confidence as a number, the seven stages and their events, then distance, light, cover and crouching, each measured in the demo.
+:::
+
+::: watch 2
+How a guard looks: three cones, keyhole vision, eyes in the head, glass, leaves, smoke, fog and fair spotting.
+:::
+
 ## Seven states, one event each
 
 As confidence rises and falls, the AI moves through seven states. Each step fires a Blueprint event, so your AI reacts in stages instead of all at once. Steps down fire too: a Tracked target that slips back to Detected fires **On AI Detect** again.

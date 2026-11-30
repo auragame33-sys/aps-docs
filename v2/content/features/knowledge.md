@@ -18,6 +18,10 @@ Knowledge that outlives the guard who saw you: descriptions a witness can give, 
 - The faction's knowledge outlives the guard, and **Match Descriptor** asks who fits it. Change your coat and you stop fitting.
 :::
 
+::: watch 6
+A disguise that works, and a description that travels from guard to guard.
+:::
+
 ::: info Why it is its own module
 The APS core is genre-blind: confidence, senses, belief. It doesn't know your game has police, a hive or a militia. **APS Knowledge** is built on top of the core and the core never depends on it (the build enforces that). Use the core alone and none of this exists: nothing here is required.
 :::

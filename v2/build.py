@@ -17,6 +17,8 @@
 #   ::: grid            cards side by side, one ::: card Title | link | image per card
 #   ::: split           two columns, separated by a line with +++
 #   ::: try S2          "try it in the demo" box
+#   ::: watch 3         "watch it" box for episode 3 of the YouTube series (EPISODES below); its body is one line of text
+#   ::: episodes        every episode of the series as cards (the home page)
 #   Lines starting with < are raw HTML (for the home page's own layout).
 import hashlib
 import html
@@ -34,8 +36,22 @@ OUT = os.path.join(ROOT, "_site")
 
 SITE = {"name": "APS Docs", "product": "Advanced Perception System",
         "url": "https://auragame33-sys.github.io/aps-docs/",
-        "fab": "https://www.fab.com/", "support": "https://github.com/auragame33-sys/aps-docs/issues",
-        "repo": "https://github.com/auragame33-sys/aps-docs"}
+        "fab": "https://www.fab.com/listings/1e73ed78-a0e0-4a13-a82c-62fd1bc0fed7", "support": "https://github.com/auragame33-sys/aps-docs/issues",
+        "repo": "https://github.com/auragame33-sys/aps-docs",
+        "videos": "https://www.youtube.com/playlist?list=PLQOLpVq7W5ok"}
+
+# The YouTube video series: episode number -> (video id, title). Each episode's thumbnail is media/videos/ep<N>.webp.
+# A page shows its episode with a "::: watch N" box; the home page lists them all with "::: episodes".
+EPISODES = {
+    1: ("wf_0308HRsw", "Stealth AI That Isn't Sure It Saw You"),
+    2: ("OZ69qSaqE4w", "Can Your Enemy AI See Through Smoke?"),
+    3: ("-pBkh4sDvOE", "Enemy AI That Hears Your Footsteps"),
+    4: ("BTv3Pf9CmY4", "5 New Senses for Your Enemy AI"),
+    5: ("FTkziuKRVyY", "Enemy AI That Learns Your Hiding Spots"),
+    6: ("hmfaWDZUows", "Can a Disguise Fool Your Enemy AI?"),
+    7: ("Ns3zz4qG1XM", "Can Your Enemy AI Feel Fear?"),
+    8: ("SqgArfYYnVw", "How Enemy AI Decides It Saw You"),
+}
 
 # The old MkDocs site's addresses (folder/ style), so links already out there land on the matching new page.
 REDIRECTS = {
@@ -393,6 +409,8 @@ def table(rows, doc):
 def custom(head, body, doc):
     kind, _, arg = head.partition(" ")
     arg = arg.strip()
+    if kind == "warn":          # pages write both "::: warn" and "::: warning": the same box
+        kind = "warning"
     if kind == "fast":
         return ('<section class="fast"><div class="fast-label"><span class="bolt"></span>%s</div>%s</section>'
                 % (inline(arg or "The 30-second version", doc.page), render(body, doc)))
@@ -442,6 +460,27 @@ def custom(head, body, doc):
     if kind == "try":
         return ('<aside class="try"><div class="try-icon"></div><div><div class="try-title">Try it in the demo%s</div>%s</div></aside>'
                 % (": room " + html.escape(arg) if arg else "", render(body, doc)))
+    if kind == "watch":
+        n = int(arg) if arg.isdigit() else 0
+        if n not in EPISODES:
+            print("  warning: %s: ::: watch %s is not an episode" % (doc.page, arg))
+            return render(body, doc)
+        vid, title = EPISODES[n]
+        url = "https://youtu.be/" + vid
+        add_search_text(doc, "Video: Episode %d, %s." % (n, title))
+        return ('<aside class="watch"><a class="watch-thumb" href="%s" target="_blank" rel="noopener" '
+                'aria-label="Watch Episode %d on YouTube"><img src="media/videos/ep%d.webp" alt="" width="640" height="360" '
+                'loading="lazy"><span class="play"></span></a><div class="watch-body"><div class="watch-kicker">Watch it '
+                '&middot; Episode %d</div><a class="watch-title" href="%s" target="_blank" rel="noopener">%s</a>%s</div></aside>'
+                % (url, n, n, n, url, html.escape(title), render(body, doc)))
+    if kind == "episodes":
+        cards = []
+        for n, (vid, title) in sorted(EPISODES.items()):
+            cards.append('<a class="episode" href="https://youtu.be/%s" target="_blank" rel="noopener"><span class="episode-thumb">'
+                         '<img src="media/videos/ep%d.webp" alt="Episode %d thumbnail" width="640" height="360" loading="lazy">'
+                         '<span class="play"></span></span><span class="episode-num">Episode %d</span>'
+                         '<span class="episode-title">%s</span></a>' % (vid, n, n, n, html.escape(title)))
+        return '<div class="episodes">%s</div>' % "".join(cards)
     print("  warning: %s: unknown block ::: %s" % (doc.page, kind))
     return render(body, doc)
 
@@ -546,7 +585,7 @@ def build():
             "root": root, "layout": layout, "content": body,
             "nav": nav_html(page), "toc": toc_html(doc) if layout != "home" else "",
             "prevnext": prevnext(page) if layout != "home" else "",
-            "fab": SITE["fab"], "support": SITE["support"], "repo": SITE["repo"],
+            "fab": SITE["fab"], "support": SITE["support"], "repo": SITE["repo"], "videos": SITE["videos"],
         }
         out = template
         for k, v in values.items():

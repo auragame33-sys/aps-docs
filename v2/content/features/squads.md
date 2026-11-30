@@ -18,6 +18,10 @@ Guards that tell each other what they see, call in what they hear, split up the 
 - **Request Combat Role** splits a fight (one flanker, one suppressor) with no squad manager.
 :::
 
+::: watch 6
+A squad is just a name: it tells its squad, knows it was only told, calls in noises, each member takes a role, and it tells friend from foe.
+:::
+
 ## Squads
 
 ### Join a squad

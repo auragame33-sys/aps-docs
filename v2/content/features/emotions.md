@@ -18,6 +18,10 @@ An AI that gets shot knows who did it. A flashbang leaves it blind but still lis
 - **Emotions:** fear, aggression, curiosity, alertness and panic rise and fall with what it perceives. Read the **dominant emotion** to choose a behaviour.
 :::
 
+::: watch 7
+Five emotions and the one that wins: the same hit makes a brute charge and a coward run, with one setting each.
+:::
+
 Damage, pain and emotion are three separate systems. None of them manages health: your health system stays yours.
 
 ## Damage: knowing who hurt it

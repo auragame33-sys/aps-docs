@@ -24,6 +24,10 @@ Read this once and the rest of APS explains itself. It is the model every page b
 - When it loses you, it knows **why** and **where**, and it keeps a memory of you.
 :::
 
+::: watch 8
+This page on screen: senses make numbers, how they combine into one belief, rise, hold and fade, fast and slow loss, where it thinks you are, and the update tick.
+:::
+
 ## The system in one picture
 
 <ol class="flow">

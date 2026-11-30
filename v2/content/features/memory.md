@@ -18,6 +18,10 @@ Losing you isn't the end. An APS AI knows **why** it lost you, **what** hid you 
 - It keeps **a diary** of each encounter, a **memory store** your game writes to, and a **model of how you play**.
 :::
 
+::: watch 5
+What it knows the moment it loses you: where it guesses you ran, how it lost you, the cover you used, what it remembers and the habits it learns.
+:::
+
 ## What it knows the moment it loses you
 
 **On AI Lost** (Target, Last Known, Predicted, Last Cover Actor) is the start of every good search. The guard's *reaction* is your Blueprint; the knowledge comes from APS:

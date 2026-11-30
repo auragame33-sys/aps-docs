@@ -43,6 +43,15 @@ layout: home
 </div>
 </div></section>
 
+<section class="band"><div class="wrap">
+<div class="band-head"><div class="kicker">The video series</div><h2>Watch it in action</h2><p>One part of APS per episode, filmed in the demo with the real numbers on screen. Each feature page links its own episode.</p></div>
+
+::: episodes
+:::
+
+<div class="buttons" style="margin-top:22px"><a class="btn line" href="https://www.youtube.com/playlist?list=PLQOLpVq7W5ok" target="_blank" rel="noopener">The full playlist on YouTube</a></div>
+</div></section>
+
 <section class="band"><div class="wrap showcase">
 <div class="shot"><img src="media/home/visualizer.webp" alt="The APS Visualizer in play: a guard's view cone, sight lines and its live panel" loading="lazy"></div>
 <div><div class="kicker">The APS Visualizer</div><h3>See what your AI is thinking</h3><p>Tick <b>Show Visualizer</b> on any AI and it draws what it sees, hears and believes, live in your game.</p>
