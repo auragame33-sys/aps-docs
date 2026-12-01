@@ -38,7 +38,7 @@ For an Enum key, set its Enum Type to the APS enum (ELossReason and the others) 
 
 ## Wiring the events
 
-Bind these on the **APS Core** (or implement them in an **APS Perception Listener**), get the Blackboard from the AI's controller, and set the keys.
+Bind these on the **APS Core** (or implement them in an **APS Perception Listener**), get the Blackboard from the AI's controller, and set the keys. In Blueprint, each Blackboard node's **Key Name** pin is passed by reference and has no box to type in: wire a **Make Literal Name** with the key's name into it.
 
 ![The demo guard's whole event graph](media/cards/guard_apsevents.webp "The demo guard's perception events, all in one graph (BP_DemoGuard): Suspect, Telegraph, Detect, Track, Lost, Remember, Forget, a place belief, a squad alert, evidence and roles. Open it to zoom in.")
 
@@ -62,7 +62,8 @@ On AI Lost (Target, Last Known, Predicted, Last Cover Actor)
   ├─► Set Value as Object (LastCoverActor,    Last Cover Actor)
   ├─► Set Value as Float  (SearchRadius,      Get Uncertainty Radius (Target))
   ├─► Set Value as Enum   (LossReason,        Get Loss Reason (Target))
-  └─► Set Value as Vector (LossDirection,     Get Loss Direction (Target))
+  ├─► Set Value as Vector (LossDirection,     Get Loss Direction (Target))
+  └─► AIController → Clear Focus   (if On AI Telegraph set one: else it stares at where you were)
 ```
 
 ![The demo guard losing you](media/cards/memory_lost.webp "BP_DemoGuard on On AI Lost: plan where to look first (memory, habits, cover, prediction or the loss reason), say why, and search from there.")
@@ -119,11 +120,13 @@ Selector: Search
 
 An AI that runs to the corner you hid behind reads as smart; the same AI walking a generic circle reads as dumb. Same code, a different branch.
 
+**MoveTo LastCoverActor** walks to the cover actor's location, and Unreal's **Move To** fails when its goal is more than about 50 cm from the navmesh. A prop whose pivot is its centre (most crates) puts that goal inside the prop: the move fails and the branch gives way to the next one. Give cover props a pivot on a corner or side at floor level, or move to a reachable point beside the cover.
+
 ### Searching an area
 
 - **APS Search** (the best): **Begin Search** at LastKnownPosition, then a task that moves to **Get Best Search Point** until **Is Search Exhausted**. It spreads at your speed, stays on the navmesh, and clears where it has walked. [Search & evidence](../features/search.md#search)
 - **EQS:** pass SearchRadius as a query parameter and use it as the generator's radius around LastKnownPosition.
-- **Neither:** a task that moves to **Get Random Reachable Point in Radius** (LastKnownPosition, SearchRadius), looks around, and loops three or four times. SearchRadius grows while you stay hidden, so the search spirals outward by itself.
+- **Neither:** a task that refreshes SearchRadius from **Get Uncertainty Radius** (TargetActor), moves to **Get Random Reachable Point in Radius** (LastKnownPosition, SearchRadius), looks around, and loops three or four times. On AI Lost stores the radius once; refreshed each step, it grows while you stay hidden, so the search spirals outward by itself.
 
 ## Decorators
 

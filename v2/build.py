@@ -51,6 +51,8 @@ EPISODES = {
     6: ("hmfaWDZUows", "Can a Disguise Fool Your Enemy AI?"),
     7: ("Ns3zz4qG1XM", "Can Your Enemy AI Feel Fear?"),
     8: ("SqgArfYYnVw", "How Enemy AI Decides It Saw You"),
+    9: ("_TT2dfVXyQs", "Build a Stealth Guard From Scratch"),
+    10: ("KfH7wHckC3o", "Build an Enemy AI Behavior Tree, Step by Step"),
 }
 
 # The old MkDocs site's addresses (folder/ style), so links already out there land on the matching new page.

@@ -25,6 +25,10 @@ A guard with the whole loop: it patrols, checks out noises, chases what it sees,
 - The clever part is the **search**: it branches on **Get Loss Reason**.
 :::
 
+::: watch 10
+Parts 4 and 5 built live in the Unreal editor: the Blackboard, the events that write it, the tree with its four branches and the search by loss reason, then played in a yard.
+:::
+
 ## Part 1: the profile
 
 Create the profile as in [Get Started](getting-started.md#create-a-perception-profile) (`DA_Profile_Guard`), open it and set these. Everything else keeps its default.
@@ -117,6 +121,8 @@ New **Blackboard** asset, `BB_Guard`, with these keys:
 
 In `BP_Guard`'s Event Graph, get the Blackboard once at Begin Play (**Get Controller** → cast to **AIController** → **Get Blackboard**) and promote it to a variable, `BB`.
 
+Every Blackboard node below takes the key by name. Its **Key Name** pin is passed by reference, so it has no box to type in: drag off it and add a **Make Literal Name** with the key's name (`"TargetActor"`, `"bHasTarget"`...).
+
 **Sure of you: set the target.** **On AI Detect** fires when the guard is sure enough to act.
 
 ```
@@ -155,8 +161,11 @@ On AI Lost (Target, Last Known, Predicted, Last Cover Actor)
   ├─ BB → Set Value as Object ("LastCoverActor",    Last Cover Actor)
   ├─ BB → Set Value as Float  ("SearchRadius",      APS Core → Get Uncertainty Radius (Target))
   ├─ BB → Set Value as Enum   ("LossReason",        APS Core → Get Loss Reason (Target))
-  └─ BB → Set Value as Vector ("LossDirection",     APS Core → Get Loss Direction (Target))
+  ├─ BB → Set Value as Vector ("LossDirection",     APS Core → Get Loss Direction (Target))
+  └─ AIController → Clear Focus
 ```
+
+Clear the focus that **On AI Telegraph** set, or the guard keeps staring at where you were while it searches.
 
 **Gave up: clear everything.**
 
@@ -220,11 +229,15 @@ A Selector runs its children top to bottom and stops at the first that succeeds.
 
 For the loss reason decorators use a **Blackboard** decorator: Key LossReason, Key Query **Is Equal To**, and pick the value.
 
+**Move To LastCoverActor** walks to the cover actor's location, and Unreal's **Move To** fails when its goal is more than about 50 cm from the navmesh. A crate whose pivot is its centre puts that goal inside the crate, so the move fails and the Occluded branch gives way to the next one. Give your cover props a pivot on a corner or side at floor level, or move to a point beside the cover instead.
+
 ::: split
 **Task: Search Step** (`BTT_SearchStep`)
 
 ```
 Event Receive Execute AI
+  ├─► BB → Set Value as Float ("SearchRadius",
+  │         APS Core → Get Uncertainty Radius (BB → TargetActor))
   └─► Get Random Reachable Point in Radius
         (Origin: LastKnownPosition, Radius: SearchRadius)
   └─► AI MoveTo (that point)
@@ -232,7 +245,7 @@ Event Receive Execute AI
         On Fail    → Finish Execute   // never stall the tree
 ```
 
-`SearchRadius` grows the longer you stay hidden, so repeating this task spirals the search outward by itself.
+On AI Lost stores `SearchRadius` once; refreshing it here from **Get Uncertainty Radius**, which grows the longer you stay hidden, makes repeating this task spiral the search outward by itself. (TargetActor is still set while it searches: On AI Forget clears it.)
 +++
 **Task: Move Along Loss Direction**
 

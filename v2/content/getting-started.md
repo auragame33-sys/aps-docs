@@ -15,6 +15,10 @@ Your first AI in five minutes. Blueprint only: no C++, no Behavior Tree.
 - Press Play. Tick **Show Visualizer** to see what your AI sees.
 :::
 
+::: watch 9
+This page built live in the Unreal editor: install, a profile, APS Core, two events, a Target Component, Play, and then footsteps the guard can hear.
+:::
+
 ## Five steps
 
 ::: steps
