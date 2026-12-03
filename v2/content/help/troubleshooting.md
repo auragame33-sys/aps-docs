@@ -8,6 +8,10 @@ description: Symptoms first, causes second - nothing works, it never sees me, it
 
 Symptoms first, causes second. For almost everything, the fastest tool is the **Visualizer**: tick `Show Visualizer` on the APS Core and read its **Senses** page ([Visualizer & debugging](../features/visualizer.md)).
 
+::: watch 11
+The routine for the four bugs everyone hits (it doesn't see me, it spots me from across the map, it sees through walls, my event never fires), with the Visualizer and its panel.
+:::
+
 ## Nothing works at all
 
 Check these first; one of them is almost always it.

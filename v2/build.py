@@ -53,6 +53,7 @@ EPISODES = {
     8: ("SqgArfYYnVw", "How Enemy AI Decides It Saw You"),
     9: ("_TT2dfVXyQs", "Build a Stealth Guard From Scratch"),
     10: ("KfH7wHckC3o", "Build an Enemy AI Behavior Tree, Step by Step"),
+    11: ("EegtTLLyNSE", "Debug Your AI: See What Your Enemies Are Thinking"),
 }
 
 # The old MkDocs site's addresses (folder/ style), so links already out there land on the matching new page.

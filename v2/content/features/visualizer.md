@@ -18,6 +18,10 @@ Turn on one tickbox and see what an AI perceives: its cones stopping at walls, t
 - **Start Recording**, and later **Explain Recorded At** tells you what it believed at a moment that has passed.
 :::
 
+::: watch 11
+Every tool on this page in the demo: the Visualizer turned on, its seven panel pages, five pads that each give a different answer to "why can't it see me?", a run played back, and a guard tuned while it plays.
+:::
+
 APS draws nothing by itself. The **APS Visualizer** is a Blueprint built only from APS's read-only **APS › View** nodes: open it, restyle it, or build your own view from the same nodes. An AI with its Visualizer off spends nothing on it; one with it on costs about 0.3 ms a frame in the editor, so with many AI show it on the few you are watching.
 
 ## Turning it on
