@@ -54,6 +54,7 @@ EPISODES = {
     9: ("_TT2dfVXyQs", "Build a Stealth Guard From Scratch"),
     10: ("KfH7wHckC3o", "Build an Enemy AI Behavior Tree, Step by Step"),
     11: ("EegtTLLyNSE", "Debug Your AI: See What Your Enemies Are Thinking"),
+    12: ("ouhyHR7LEOU", "Make a Guard Dog, Zombie, Sniper and Camera AI"),
 }
 
 # The old MkDocs site's addresses (folder/ style), so links already out there land on the matching new page.

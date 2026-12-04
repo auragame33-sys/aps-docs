@@ -15,6 +15,10 @@ Start from a preset, not from a blank profile: five archetypes are one button aw
 - Make variants (easy, alert, elite) as **child profiles** of one base, not copies ([Profiles](profiles.md)).
 :::
 
+::: watch 12
+Four recipes from this page built and tested in the demo (the guard dog, the zombie, the sniper and the camera), the five archetypes with one button, Easy and Hard from one base, and the three mistakes that cost an afternoon.
+:::
+
 ## The built-in archetypes
 
 In a Perception Profile's Details, **Archetype**: choose one in `Archetype`, then press **Apply Archetype**. It overwrites the settings below and leaves everything else alone; nothing reads `Archetype` while playing, so it is a starting point, not a mode.

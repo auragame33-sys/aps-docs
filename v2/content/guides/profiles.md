@@ -16,6 +16,10 @@ A **Perception Profile** is a data asset holding everything about how one kind o
 - Press **Validate Profile** after editing: it catches settings that contradict each other.
 :::
 
+::: watch 12
+A profile is the AI: one asset tuned in one place, Set Profile while playing, Easy and Hard as child profiles of one base, and Show Composition listing exactly what a child changes.
+:::
+
 Every setting, with its default and its override name, is on the [profile reference](../reference/profile.md). This page is how profiles work.
 
 ## Senses: which, how much, how often
