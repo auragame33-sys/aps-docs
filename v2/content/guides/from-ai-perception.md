@@ -16,6 +16,10 @@ APS runs beside Unreal's AI Perception, so you can move across one behaviour at 
 - **Report Noise Event** becomes **Emit Sound** with a Sound Type asset. Damage needs nothing: it's wired automatically.
 :::
 
+::: watch 13
+The same thief and two guards, one on Unreal's AI Perception and one on APS, in four rooms (in the dark, behind a low wall, after he hides, calling for help), then this page's port step by step, what has no direct equivalent, and the three mistakes people make when they switch.
+:::
+
 ## One behaviour at a time
 
 APS doesn't disable or change AI Perception; both can run and both fire their events.
