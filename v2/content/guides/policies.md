@@ -15,6 +15,10 @@ APS's built-in rules are good defaults, not opinions it insists on. **Policies**
 - **Adapters**: implement **APSHealth Provider** or **APSStance Provider** on whatever already knows the answer.
 :::
 
+::: watch 14
+The three decisions you can replace (how senses combine, how dangerous a target is, which target it commits to) and the two adapters, health and posture, near the end of the episode.
+:::
+
 ## Policies
 
 | Profile slot (Policies) | Blueprint parent | The function you write | It decides |

@@ -20,6 +20,10 @@ APS is built to run many AI at once. The costs are **line traces** (vision), **t
 Who gets to think: in the demo, a hundred guards cost 190 perception passes a second with APS's level of detail, instead of 1,000.
 :::
 
+::: watch 14
+This page as an episode: a hundred guards at a fifth of the cost and nothing to set up, then the levers for the AI you place yourself (biggest first), the tools for a whole level, and how to measure what it costs.
+:::
+
 ## Level of detail, automatically
 
 Each AI is scored for **significance** (distance to the nearest player camera, whether it is engaged, how alert it is) and gets a tier from 0 to 4. The tier slows its updates: ×1, ×2, ×5, ×20, then suspended. An idle AI is tier 1 near you and suspended beyond about 225 m; an alerted one stays at full rate out to about 260 m. The full rule: [How APS thinks](../how-it-works.md#12-level-of-detail).

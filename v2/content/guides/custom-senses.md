@@ -15,6 +15,10 @@ Anything you can express as *how sure am I that this target is there?* can be a 
 - Add the class to the profile's `Sense Classes`. Done.
 :::
 
+::: watch 14
+A heat sense in one Blueprint function, tested against eyes in a dark walkway: eyes alone only get to suspected, the heat sense tracks you at once. Then C++ senses and the stimulus bus.
+:::
+
 ## In Blueprint
 
 **1. Make the class.** Content Browser › right-click › **Blueprint Class** › All Classes › search Sense Unit › pick it as the parent. Name it BP_Sense_Thermal.

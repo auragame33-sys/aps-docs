@@ -14,6 +14,10 @@ Perception runs **on the server only**. Clients get an optional, compact summary
 - On clients: **On Replicated State Changed** → **Get Replicated Perception State** → update the widget.
 :::
 
+::: watch 14
+Two Play windows, a host and a client: APS perceives on the server only, the summary drives a detection meter on the client, and the host's meter gets its short timer. Plus what it costs in bandwidth.
+:::
+
 ## How it works
 
 On a client, APS does nothing at all: no traces, no evaluation, no cost. Clients can't be tricked into reporting a detection, and there is nothing to desync. Everything that changes perception (**Emit Sound**, **Report Pain from Definition**, **Set Target Confidence**, **Add Target Evidence**, squads) must run **on the server**: a sound emitted only on a client is heard by nobody.

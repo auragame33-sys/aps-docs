@@ -56,6 +56,7 @@ EPISODES = {
     11: ("EegtTLLyNSE", "Debug Your AI: See What Your Enemies Are Thinking"),
     12: ("ouhyHR7LEOU", "Make a Guard Dog, Zombie, Sniper and Camera AI"),
     13: ("bwrQKoGcjdA", "Unreal AI Perception vs APS: Same Thief, Two Guards"),
+    14: ("gMlxAWCgPzQ", "Scale Your Enemy AI to 100 Guards and Multiplayer"),
 }
 
 # The old MkDocs site's addresses (folder/ style), so links already out there land on the matching new page.
